@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    @apply bg-cream text-ink;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  ::selection {
+    @apply bg-copper text-white;
+  }
+
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-copper;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-ink-700 active:scale-[0.98];
+  }
+
+  .btn-copper {
+    @apply bg-copper text-white hover:bg-copper-600 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-white text-ink border border-cream-400 hover:border-copper hover:text-copper;
+  }
+
+  .btn-ghost {
+    @apply text-ink hover:bg-cream-200;
+  }
+
+  .surface-card {
+    @apply rounded-xl border border-cream-400 bg-white;
+  }
+
+  .input-field {
+    @apply h-11 w-full rounded-lg border border-cream-400 bg-cream-50 px-4 text-sm text-ink placeholder:text-muted-400 focus:border-copper focus:bg-white focus:outline-none transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide;
+  }
+
+  .badge-stock {
+    @apply bg-forest-50 text-forest;
+  }
+
+  .badge-hit {
+    @apply bg-forest text-white;
+  }
+
+  .badge-new {
+    @apply bg-copper text-white;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
