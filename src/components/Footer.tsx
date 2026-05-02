@@ -18,8 +18,7 @@ const FOOTER_GROUPS = [
       { href: '/contacts', label: 'Где купить' },
       { href: '/delivery', label: 'Доставка и оплата' },
       { href: '/guarantees', label: 'Гарантии' },
-      { href: '/wholesale', label: 'Оптовикам' },
-      { href: '/training', label: 'Обучение' }
+      { href: '/wholesale', label: 'Оптовикам' }
     ]
   },
   {
