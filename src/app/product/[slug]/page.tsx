@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -78,22 +79,43 @@ export default async function ProductPage({
         <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-12">
           {/* Left: image */}
           <div>
-            <div className="relative aspect-square bg-gradient-to-br from-cream-100 to-cream-300 rounded-2xl border border-cream-400">
-              <ProductPlaceholder size={180} />
+            <div className="relative aspect-square bg-gradient-to-br from-cream-100 to-cream-300 rounded-2xl border border-cream-400 overflow-hidden">
+              {product.images?.[0] ? (
+                <Image
+                  src={product.images[0]}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-8"
+                  priority
+                />
+              ) : (
+                <ProductPlaceholder size={180} />
+              )}
               {product.is_bestseller && (
-                <span className="badge badge-hit absolute top-4 left-4">Хит продаж</span>
+                <span className="badge badge-hit absolute top-4 left-4 z-10">Хит продаж</span>
               )}
             </div>
-            <div className="grid grid-cols-4 gap-2 mt-3">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className={`aspect-square rounded-lg border bg-cream-100 cursor-pointer ${
-                    i === 0 ? 'border-2 border-copper' : 'border-cream-400'
-                  }`}
-                />
-              ))}
-            </div>
+            {product.images && product.images.length > 1 && (
+              <div className="grid grid-cols-4 gap-2 mt-3">
+                {product.images.slice(0, 4).map((img, i) => (
+                  <div
+                    key={i}
+                    className={`relative aspect-square rounded-lg border bg-cream-100 overflow-hidden ${
+                      i === 0 ? 'border-2 border-copper' : 'border-cream-400'
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`${product.name} ${i + 1}`}
+                      fill
+                      sizes="100px"
+                      className="object-contain p-2"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right: info */}

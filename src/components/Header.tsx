@@ -47,6 +47,9 @@ export function Header() {
             <span>Пн–Чт 10:00–19:00 · Пт до 18:00</span>
           </div>
           <div className="hidden md:flex items-center gap-5">
+            <Link href="/track" className="hover:text-copper transition-colors">
+              Отследить заказ
+            </Link>
             <Link href="/contacts" className="hover:text-copper transition-colors">
               Где купить
             </Link>

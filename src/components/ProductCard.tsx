@@ -1,12 +1,14 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { FavoriteButton } from './FavoriteButton';
 import type { ProductWithRelations } from '@/lib/types';
 import { formatPrice } from '@/lib/utils';
 import { AddToCartButton } from './AddToCartButton';
 import { ProductPlaceholder } from './ProductPlaceholder';
+import { FavoriteButton } from './FavoriteButton';
 
 export function ProductCard({ product }: { product: ProductWithRelations }) {
   const inStock = product.stock > 0;
+  const photo = product.images?.[0];
 
   return (
     <Link
@@ -14,12 +16,22 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
       className="group surface-card overflow-hidden flex flex-col transition-all duration-200 hover:border-ink hover:-translate-y-0.5"
     >
       <div className="relative aspect-square bg-gradient-to-br from-cream-100 to-cream-300 border-b border-cream-400">
-        <ProductPlaceholder size={70} />
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
+        {photo ? (
+          <Image
+            src={photo}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+            className="object-contain p-4 transition-transform duration-300 group-hover:scale-105"
+          />
+        ) : (
+          <ProductPlaceholder size={70} />
+        )}
+        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 z-10">
           {product.is_bestseller && <span className="badge badge-hit">Хит</span>}
           {product.is_new && <span className="badge badge-new">Новинка</span>}
         </div>
-       <FavoriteButton />
+        <FavoriteButton />
       </div>
 
       <div className="p-4 flex flex-col flex-1">

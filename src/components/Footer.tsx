@@ -15,6 +15,7 @@ const FOOTER_GROUPS = [
   {
     title: 'Покупателям',
     links: [
+      { href: '/track', label: 'Отследить заказ' },
       { href: '/contacts', label: 'Где купить' },
       { href: '/delivery', label: 'Доставка и оплата' },
       { href: '/guarantees', label: 'Гарантии' },
